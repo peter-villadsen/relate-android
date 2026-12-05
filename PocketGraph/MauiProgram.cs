@@ -13,6 +13,8 @@ public static class MauiProgram
 			{
 				fonts.AddFont("OpenSans-Regular.ttf", "OpenSansRegular");
 				fonts.AddFont("OpenSans-Semibold.ttf", "OpenSansSemibold");
+				// Monospaced, for Cypher and relate's error reports (the ^ must line up). SIL OFL 1.1.
+				fonts.AddFont("CascadiaMono.ttf", "Mono");
 			});
 
 #if DEBUG

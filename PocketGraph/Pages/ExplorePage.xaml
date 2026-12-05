@@ -29,7 +29,7 @@
             <Picker x:Name="ExamplePicker" Grid.ColumnSpan="2" Title="Example queries over your graph…"
                     SelectedIndexChanged="OnExampleChosen" />
             <Editor x:Name="QueryEditor" Grid.Row="1"
-                    FontFamily="{OnPlatform Default=Consolas, Android=monospace}"
+                    FontFamily="Mono"
                     AutoSize="TextChanges"
                     MaximumHeightRequest="140"
                     Text="MATCH (n) OPTIONAL MATCH (n)-[r]->(m) RETURN n, r, m LIMIT 500" />
@@ -48,7 +48,7 @@
                 <ScrollView>
                     <VerticalStackLayout Spacing="4">
                         <Label x:Name="DetailsTitle" Text="Details" FontAttributes="Bold" FontSize="16" />
-                        <Label x:Name="DetailsBody" FontFamily="{OnPlatform Default=Consolas, Android=monospace}" FontSize="12"
+                        <Label x:Name="DetailsBody" FontFamily="Mono" FontSize="12"
                                Text="Tap a node or relationship." />
                         <BoxView HeightRequest="1" Color="{AppThemeBinding Light=#DDD, Dark=#444}" Margin="0,8" />
                         <Label Text="Legend" FontAttributes="Bold" />
