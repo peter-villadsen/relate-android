@@ -4,6 +4,10 @@
 A mind map that turns into a graph, and a to-do list that knows what you can start now, both running on
 [relate](https://github.com/relatedb/relate), an embedded Cypher database, on an ordinary Android phone or tablet.
 
+## Elevator pitch
+
+A graph database on your phone: capture ideas, link #topics, @people and places, and turn them into tasks that know what you can start now. Offline Cypher on Android, powered by relate.
+
 ## Inspiration
 
 Mind maps are trees, but thoughts aren't. An idea about tomatoes involves Mette (who has the seeds), Anna
