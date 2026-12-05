@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:controls="clr-namespace:PocketGraph.Controls"
+             x:Class="PocketGraph.Pages.ExplorePage"
+             Title="Explore">
+
+    <Grid RowDefinitions="Auto,Auto,*,Auto" Padding="8" RowSpacing="6">
+
+        <!-- Database: my graph, a folder, or the sample -->
+        <Grid Grid.Row="0" x:Name="ToolbarGrid" ColumnDefinitions="*,Auto,Auto,Auto,Auto" RowDefinitions="Auto,Auto"
+              ColumnSpacing="6" RowSpacing="6">
+            <Entry x:Name="PathEntry"
+                   Placeholder="Database folder, e.g. C:\data\graph (empty = in-memory)"
+                   Completed="OnOpenClicked" />
+            <HorizontalStackLayout x:Name="ReadOnlyPanel" Grid.Column="1" VerticalOptions="Center">
+                <CheckBox x:Name="ReadOnlyCheck" IsChecked="True" />
+                <Label Text="Read-only" VerticalOptions="Center" />
+            </HorizontalStackLayout>
+            <Button Grid.Column="2" x:Name="OpenButton" Text="Open" Clicked="OnOpenClicked" />
+            <Button Grid.Column="3" x:Name="MyGraphButton" Text="My graph" Clicked="OnMyGraphClicked"
+                    ToolTipProperties.Text="Query your Pocket Graph database" />
+            <Button Grid.Column="4" x:Name="SampleButton" Text="Sample" Clicked="OnSampleClicked"
+                    ToolTipProperties.Text="Open an in-memory database with a small sample graph" />
+        </Grid>
+
+        <!-- Cypher query -->
+        <Grid Grid.Row="1" ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto" ColumnSpacing="6" RowSpacing="4">
+            <Picker x:Name="ExamplePicker" Grid.ColumnSpan="2" Title="Example queries over your graph…"
+                    SelectedIndexChanged="OnExampleChosen" />
+            <Editor x:Name="QueryEditor" Grid.Row="1"
+                    FontFamily="{OnPlatform Default=Consolas, Android=monospace}"
+                    AutoSize="TextChanges"
+                    MaximumHeightRequest="140"
+                    Text="MATCH (n) OPTIONAL MATCH (n)-[r]->(m) RETURN n, r, m LIMIT 500" />
+            <Button Grid.Row="1" Grid.Column="1" x:Name="RunButton" Text="Run ▶" Clicked="OnRunClicked"
+                    VerticalOptions="Start" IsEnabled="False" />
+        </Grid>
+
+        <!-- Graph + details -->
+        <Grid Grid.Row="2" x:Name="MainGrid" ColumnDefinitions="*,260" ColumnSpacing="6" RowSpacing="6">
+            <controls:GraphCanvas x:Name="Canvas" ItemTapped="OnItemTapped" />
+            <ActivityIndicator x:Name="Busy" IsRunning="False"
+                               HorizontalOptions="Center" VerticalOptions="Center" />
+
+            <Border Grid.Column="1" x:Name="DetailsPanel" StrokeThickness="1" Padding="8"
+                    Stroke="{AppThemeBinding Light=#DDD, Dark=#444}">
+                <ScrollView>
+                    <VerticalStackLayout Spacing="4">
+                        <Label x:Name="DetailsTitle" Text="Details" FontAttributes="Bold" FontSize="16" />
+                        <Label x:Name="DetailsBody" FontFamily="{OnPlatform Default=Consolas, Android=monospace}" FontSize="12"
+                               Text="Tap a node or relationship." />
+                        <BoxView HeightRequest="1" Color="{AppThemeBinding Light=#DDD, Dark=#444}" Margin="0,8" />
+                        <Label Text="Legend" FontAttributes="Bold" />
+                        <VerticalStackLayout x:Name="Legend" Spacing="2" />
+                    </VerticalStackLayout>
+                </ScrollView>
+            </Border>
+        </Grid>
+
+        <Label Grid.Row="3" x:Name="StatusLabel" FontSize="12" LineBreakMode="WordWrap" />
+    </Grid>
+</ContentPage>

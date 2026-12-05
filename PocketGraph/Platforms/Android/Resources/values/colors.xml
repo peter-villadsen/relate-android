@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Pocket Graph navy: status bar and Android chrome match the icon and splash. -->
+    <color name="colorPrimary">#14213D</color>
+    <color name="colorPrimaryDark">#14213D</color>
+    <color name="colorAccent">#4C8EDA</color>
+</resources>

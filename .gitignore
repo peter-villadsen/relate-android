@@ -1,0 +1,15 @@
+# Build outputs
+bin/
+obj/
+
+# Judge builds: published as GitHub release assets, too large for git
+dist/
+
+# User-specific files
+.vs/
+*.user
+*.suo
+
+# OS-generated files
+.DS_Store
+Thumbs.db
