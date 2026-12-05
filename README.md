@@ -26,6 +26,46 @@ on the device.
 - **relate for Android:** the NuGet package has no Android library, so this repo includes one built with the
   Android NDK; see [PocketGraph/native/android/](PocketGraph/native/android/README.md).
 
+## Screenshots
+
+Taken on a Lenovo tablet (Android 16) with the demo ideas loaded. Click an image for the full size.
+
+<table>
+  <tr>
+    <td width="33%"><a href="docs/gallery/02-capture.png"><img src="docs/gallery/02-capture.png" alt="Capture tab"></a></td>
+    <td width="33%"><a href="docs/gallery/03-mind-map-idea.png"><img src="docs/gallery/03-mind-map-idea.png" alt="Mind map around an idea"></a></td>
+    <td width="33%"><a href="docs/gallery/04-mind-map-hub.png"><img src="docs/gallery/04-mind-map-hub.png" alt="Mind map around a hub"></a></td>
+  </tr>
+  <tr>
+    <td><b>Capture:</b> #topics, @people and the place you're at become nodes.</td>
+    <td><b>Mind map</b> around an idea, with suggested related ideas.</td>
+    <td><b>Mind map</b> around a hub that many ideas share.</td>
+  </tr>
+  <tr>
+    <td><a href="docs/gallery/05-how-are-these-connected.png"><img src="docs/gallery/05-how-are-these-connected.png" alt="How are these connected"></a></td>
+    <td><a href="docs/gallery/06-tasks.png"><img src="docs/gallery/06-tasks.png" alt="Tasks dependency graph"></a></td>
+    <td><a href="docs/gallery/07-tasks-unblocked.png"><img src="docs/gallery/07-tasks-unblocked.png" alt="Tasks after ticking one off"></a></td>
+  </tr>
+  <tr>
+    <td><b>How are these connected?</b> The shortest path between two ideas.</td>
+    <td><b>Tasks:</b> a BLOCKS graph, with what you can start now on top.</td>
+    <td>Tick a task off and the tasks it was holding up become ready.</td>
+  </tr>
+  <tr>
+    <td><a href="docs/gallery/08-waiting-on-bo.png"><img src="docs/gallery/08-waiting-on-bo.png" alt="Waiting on Bo"></a></td>
+    <td><a href="docs/gallery/09-insights.png"><img src="docs/gallery/09-insights.png" alt="Insights"></a></td>
+    <td><a href="docs/gallery/10-explore-whole-graph.png"><img src="docs/gallery/10-explore-whole-graph.png" alt="Explore console"></a></td>
+  </tr>
+  <tr>
+    <td><b>Waiting on @Bo:</b> the task graph focused on one person.</td>
+    <td><b>Insights:</b> hubs, loose ends, ideas never acted on, and the Cypher export.</td>
+    <td><b>Explore:</b> a Cypher console with a graph or table of results.</td>
+  </tr>
+</table>
+
+[![relate's error report in the Explore console, with a caret under the problem](docs/gallery/11-explore-syntax-error.png)](docs/gallery/11-explore-syntax-error.png)
+*When the Cypher is wrong, Explore shows relate's full error report, with a `^` under the problem.*
+
 ## Products, tools and AI used
 
 - **Relate** (embedded graph database), through **Relate.Net 1.5.0**: a labelled property graph stored on the
