@@ -20,6 +20,7 @@ captures ideas, links them to the topics, people and places they mention, and tu
 dependencies. It all runs on [relate](https://github.com/relatedb/relate), an embedded Cypher graph database,
 on the device.
 
+- **Watch it:** the [1:44 demo video on YouTube](https://youtu.be/mZAA_Yoc7QU).
 - **Try it:** the APK and a self-contained Windows build are attached to the [latest release](https://github.com/peter-villadsen/relate-android/releases/latest).
 - **The app:** [PocketGraph/README.md](PocketGraph/README.md) (features, graph model, Cypher, code map, build steps).
 - **Hackathon submission:** [PocketGraph/SUBMISSION.md](PocketGraph/SUBMISSION.md).
