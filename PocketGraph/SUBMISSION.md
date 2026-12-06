@@ -107,6 +107,8 @@ Everything stays on the device. No server, no account, no network needed.
 
 Then: **Insights → Load demo ideas**, explore the **Mind map**, open **Tasks** and tick off
 *"Add the Tasks tab"*, search for *Bo* and tap **⏳ Waiting on**, and try the example queries in **Explore**.
+In any graph, pinch with two fingers (or use the mouse wheel or the **+** button on Windows) to zoom: when you
+zoom out far, the names on the nodes and relationships are hidden, and they come back as you zoom in.
 
 The Windows build runs the same app and the same relate engine, using the package's Windows library. Only the
 Android builds use the Android library we built.
