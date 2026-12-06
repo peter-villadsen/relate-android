@@ -1,4 +1,3 @@
-using System.Runtime.InteropServices;
 using System.Text;
 using Relate.Net;
 using PocketGraph.Graph;
@@ -6,11 +5,11 @@ using PocketGraph.Services;
 
 namespace PocketGraph.Pages;
 
-/// <summary>A Cypher console with a graph view, over your own graph, any relate database or a sample.</summary>
+/// <summary>A Cypher console over your Pocket Graph, with the results as a graph or a table.</summary>
 public partial class ExplorePage : ContentPage
 {
-    private RelateDatabase? _db;          // owned: opened here, disposed here
-    private RelateConnection? _conn;      // either from _db, or borrowed from the Pocket Graph store
+    private RelateConnection? _conn;      // the Pocket Graph store's reader connection
+    private bool _ranOnce;
 
     /// <summary>Queries that show off Cypher on your own graph, across ideas and tasks.</summary>
     private static readonly (string Title, string Cypher)[] Examples =
@@ -61,117 +60,64 @@ public partial class ExplorePage : ContentPage
     public ExplorePage()
     {
         InitializeComponent();
-        ExamplePicker.ItemsSource = Examples.Select(e => e.Title).ToList();
-        SetStatus($"Platform: {RuntimeInformation.RuntimeIdentifier} ({RuntimeInformation.ProcessArchitecture}). " +
-                  "Query your own graph, open a database folder, or try the sample.");
-        if (!OperatingSystem.IsWindows())
-        {
-            PathEntry.Placeholder = $"Database folder, e.g. {Path.Combine(FileSystem.AppDataDirectory, "graph")} (empty = in-memory)";
-        }
+        QueryPicker.ItemsSource = Examples.Select(e => e.Title).ToList();
+        QueryPicker.SelectedIndex = 0;   // fills in the editor
+        SetStatus("Cypher over your Pocket Graph. Pick a query, edit it if you like, and tap Run.");
     }
 
-    // ---------------------------------------------------------------- database
+    // ---------------------------------------------------------------- your graph
 
-    private async void OnMyGraphClicked(object? sender, EventArgs e)
+    protected override async void OnAppearing()
     {
-        CloseDatabase();
+        base.OnAppearing();
+        if (_ranOnce || !Connect()) return;
+        _ranOnce = true;
+        await RunQueryAsync();
+    }
+
+    private bool Connect()
+    {
+        if (_conn is not null) return true;
         try
         {
             _conn = AppServices.Store.Connection;
-            SetStatus($"Using your graph at {AppServices.Store.Location}.");
+            RunButton.IsEnabled = true;
+            return true;
         }
         catch (Exception ex)
         {
             ReportError("Could not open your graph", ex);
-            return;
-        }
-        await RunQueryAsync();
-    }
-
-    private async void OnOpenClicked(object? sender, EventArgs e)
-    {
-        var path = PathEntry.Text?.Trim();
-        bool readOnly = ReadOnlyCheck.IsChecked;
-        await OpenAsync(() => string.IsNullOrEmpty(path)
-                ? RelateDatabase.OpenInMemory()
-                : readOnly ? RelateDatabase.OpenReadOnly(path) : RelateDatabase.Open(path),
-            string.IsNullOrEmpty(path) ? "in-memory database" : path);
-    }
-
-    private async void OnSampleClicked(object? sender, EventArgs e)
-    {
-        await OpenAsync(() =>
-        {
-            var db = RelateDatabase.OpenInMemory();
-            using var c = db.Connect();
-            c.Query(SampleData.Cypher);
-            return db;
-        }, "sample (in-memory)");
-    }
-
-    private async Task OpenAsync(Func<RelateDatabase> open, string description)
-    {
-        CloseDatabase();
-        SetBusy(true);
-        try
-        {
-            _db = await Task.Run(open);
-            _conn = _db.Connect();
-            SetStatus($"Opened {description} (relate C ABI v{RelateDatabase.NativeAbiVersion}).");
-        }
-        catch (Exception ex)
-        {
-            CloseDatabase();
-            SetBusy(false);
-            ReportError("Could not open the database", ex);
-            return;
-        }
-
-        SetBusy(false);
-        await RunQueryAsync();
-    }
-
-    private void CloseDatabase()
-    {
-        if (_db is not null)
-        {
-            _conn?.Dispose();
-            _db.Dispose();
-        }
-        _conn = null;
-        _db = null;
-        RunButton.IsEnabled = false;
-    }
-
-    protected override void OnDisappearing()
-    {
-        base.OnDisappearing();
-        // Release a database opened here (a folder may be locked otherwise); the store stays open.
-        if (_db is not null)
-        {
-            CloseDatabase();
-            SetStatus("Closed the database when leaving the page.");
+            return false;
         }
     }
 
     // ---------------------------------------------------------------- query
 
-    private async void OnExampleChosen(object? sender, EventArgs e)
+    private bool _filling;
+
+    private async void OnQueryChosen(object? sender, EventArgs e)
     {
-        if (ExamplePicker.SelectedIndex < 0) return;
-        QueryEditor.Text = Examples[ExamplePicker.SelectedIndex].Cypher.Replace("\r", "");
-        ExamplePicker.SelectedIndex = -1;   // so the same example can be picked again
-        if (_db is not null || _conn is null)
-        {
-            // The examples are about your own graph.
-            CloseDatabase();
-            try { _conn = AppServices.Store.Connection; }
-            catch (Exception ex) { ReportError("Could not open your graph", ex); return; }
-        }
+        if (QueryPicker.SelectedIndex < 0) return;   // edited: "Your own query"
+        QueryPicker.Title = "Choose a query";
+        _filling = true;
+        QueryEditor.Text = Examples[QueryPicker.SelectedIndex].Cypher.Replace("\r", "");
+        _filling = false;
+        if (_conn is null) return;   // not on screen yet: OnAppearing runs it
         await RunQueryAsync();
     }
 
-    private async void OnRunClicked(object? sender, EventArgs e) => await RunQueryAsync();
+    /// <summary>Once the text is edited, it is no longer the query named in the drop-down.</summary>
+    private void OnQueryEdited(object? sender, TextChangedEventArgs e)
+    {
+        if (_filling || QueryPicker.SelectedIndex < 0) return;
+        QueryPicker.Title = "Your own query";   // shown in place of the query's name
+        QueryPicker.SelectedIndex = -1;
+    }
+
+    private async void OnRunClicked(object? sender, EventArgs e)
+    {
+        if (Connect()) await RunQueryAsync();
+    }
 
     private async Task RunQueryAsync()
     {
@@ -339,24 +285,13 @@ public partial class ExplorePage : ContentPage
 
     private bool? _narrow;
 
-    /// <summary>Phones in portrait: wrap the toolbar and put the details panel under the graph.</summary>
+    /// <summary>Phones in portrait: put the details panel under the graph.</summary>
     protected override void OnSizeAllocated(double width, double height)
     {
         base.OnSizeAllocated(width, height);
         bool narrow = width < 760;
         if (_narrow == narrow) return;
         _narrow = narrow;
-
-        var buttons = new (View View, int WideColumn, int NarrowColumn)[]
-        {
-            (ReadOnlyPanel, 1, 0), (OpenButton, 2, 2), (MyGraphButton, 3, 3), (SampleButton, 4, 4),
-        };
-        Grid.SetColumnSpan(PathEntry, narrow ? 5 : 1);
-        foreach (var (view, wide, slim) in buttons)
-        {
-            Grid.SetRow(view, narrow ? 1 : 0);
-            Grid.SetColumn(view, narrow ? slim : wide);
-        }
 
         if (narrow)
         {

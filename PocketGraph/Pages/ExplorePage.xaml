@@ -5,40 +5,28 @@
              x:Class="PocketGraph.Pages.ExplorePage"
              Title="Explore">
 
-    <Grid RowDefinitions="Auto,Auto,*,Auto" Padding="8" RowSpacing="6">
+    <Grid RowDefinitions="Auto,*,Auto" Padding="8" RowSpacing="6">
 
-        <!-- Database: my graph, a folder, or the sample -->
-        <Grid Grid.Row="0" x:Name="ToolbarGrid" ColumnDefinitions="*,Auto,Auto,Auto,Auto" RowDefinitions="Auto,Auto"
-              ColumnSpacing="6" RowSpacing="6">
-            <Entry x:Name="PathEntry"
-                   Placeholder="Database folder, e.g. C:\data\graph (empty = in-memory)"
-                   Completed="OnOpenClicked" />
-            <HorizontalStackLayout x:Name="ReadOnlyPanel" Grid.Column="1" VerticalOptions="Center">
-                <CheckBox x:Name="ReadOnlyCheck" IsChecked="True" />
-                <Label Text="Read-only" VerticalOptions="Center" />
-            </HorizontalStackLayout>
-            <Button Grid.Column="2" x:Name="OpenButton" Text="Open" Clicked="OnOpenClicked" />
-            <Button Grid.Column="3" x:Name="MyGraphButton" Text="My graph" Clicked="OnMyGraphClicked"
-                    ToolTipProperties.Text="Query your Pocket Graph database" />
-            <Button Grid.Column="4" x:Name="SampleButton" Text="Sample" Clicked="OnSampleClicked"
-                    ToolTipProperties.Text="Open an in-memory database with a small sample graph" />
-        </Grid>
-
-        <!-- Cypher query -->
-        <Grid Grid.Row="1" ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto" ColumnSpacing="6" RowSpacing="4">
-            <Picker x:Name="ExamplePicker" Grid.ColumnSpan="2" Title="Example queries over your graph…"
-                    SelectedIndexChanged="OnExampleChosen" />
-            <Editor x:Name="QueryEditor" Grid.Row="1"
+        <!-- The query: pick one of the built-in queries, then edit it if you like -->
+        <Grid ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto" ColumnSpacing="6" RowSpacing="4">
+            <Picker x:Name="QueryPicker" Title="Choose a query" FontAttributes="Bold"
+                    SelectedIndexChanged="OnQueryChosen" />
+            <!-- Android draws a Picker like a text box, with no arrow: show one, and let taps through to the Picker.
+                 Windows draws its own. -->
+            <Label Text="▾" FontSize="20" InputTransparent="True" IsVisible="{OnPlatform Default=False, Android=True}"
+                   HorizontalOptions="End" VerticalOptions="Center" Margin="0,0,8,0"
+                   TextColor="{AppThemeBinding Light=#555, Dark=#BBB}" />
+            <Button Grid.Column="1" x:Name="RunButton" Text="Run ▶" Clicked="OnRunClicked"
+                    VerticalOptions="Center" IsEnabled="False" />
+            <Editor x:Name="QueryEditor" Grid.Row="1" Grid.ColumnSpan="2"
                     FontFamily="Mono"
                     AutoSize="TextChanges"
                     MaximumHeightRequest="140"
-                    Text="MATCH (n) OPTIONAL MATCH (n)-[r]->(m) RETURN n, r, m LIMIT 500" />
-            <Button Grid.Row="1" Grid.Column="1" x:Name="RunButton" Text="Run ▶" Clicked="OnRunClicked"
-                    VerticalOptions="Start" IsEnabled="False" />
+                    TextChanged="OnQueryEdited" />
         </Grid>
 
         <!-- Graph + details -->
-        <Grid Grid.Row="2" x:Name="MainGrid" ColumnDefinitions="*,260" ColumnSpacing="6" RowSpacing="6">
+        <Grid Grid.Row="1" x:Name="MainGrid" ColumnDefinitions="*,260" ColumnSpacing="6" RowSpacing="6">
             <controls:GraphCanvas x:Name="Canvas" ItemTapped="OnItemTapped" />
             <ActivityIndicator x:Name="Busy" IsRunning="False"
                                HorizontalOptions="Center" VerticalOptions="Center" />
@@ -58,6 +46,6 @@
             </Border>
         </Grid>
 
-        <Label Grid.Row="3" x:Name="StatusLabel" FontSize="12" LineBreakMode="WordWrap" />
+        <Label Grid.Row="2" x:Name="StatusLabel" FontSize="12" LineBreakMode="WordWrap" />
     </Grid>
 </ContentPage>

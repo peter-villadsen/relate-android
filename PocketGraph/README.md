@@ -59,7 +59,7 @@ including a fresh install of the trimmed Release APK with location permission de
 | Never acted on | `MATCH (i:Idea) WHERE NOT (i)-[:BECAME]->(:Task)`, most connected first |
 | No loops | a new `(a)-[:BLOCKS]->(b)` is refused when `EXISTS { (b)-[:BLOCKS*1..30]->(a) }` |
 | Export to Neo4j | `MERGE`-based script with uniqueness constraints (round-trip tested) |
-| Explore tab | a raw Cypher console over your graph, any relate database, or a sample |
+| Explore tab | a raw Cypher console over your graph, with example queries, results as a graph or a table, and relate's error report |
 
 ## Code map
 

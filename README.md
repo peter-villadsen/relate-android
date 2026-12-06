@@ -71,7 +71,7 @@ Taken on a Lenovo tablet (Android 16) with the demo ideas loaded. Click an image
 - **Relate** (embedded graph database), through **Relate.Net 1.5.0**: a labelled property graph stored on the
   device; Cypher with `MERGE … ON CREATE SET`, `shortestPath`, variable-length paths (also inside `EXISTS { }`
   for the loop check), `COUNT { }`, `point()` and `point.distance`, `datetime()` and temporal accessors;
-  multi-statement transactions; checkpoints; read-only opening in Explore; and relate's structured errors
+  multi-statement transactions; checkpoints; and relate's structured errors
   (Neo4j status code, GQLSTATUS, stage and a caret under the problem).
 - **relate's native library for Android**, built by us from relate's source (Rust) with the Android NDK r28c and
   cargo-ndk; see `PocketGraph/native/android/`.
