@@ -118,6 +118,10 @@ built, and how to rebuild them, is in [native/android/README.md](native/android/
 same two builds to the Relate.Net package as `runtimes/android-arm64/native` and `runtimes/android-x64/native`
 would make this workaround unnecessary.
 
+relate's **single-file** store (`*.cl`) also works with these libraries, and a store file made on the phone
+opens on Windows and the other way round; an open store is locked, so sharing it means close, copy, reopen.
+See [the single-file spike](../docs/spike-single-file-store.md).
+
 ## Build and run
 
 ```powershell

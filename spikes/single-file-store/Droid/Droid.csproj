@@ -1,0 +1,28 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0-android</TargetFramework>
+    <SupportedOSPlatformVersion>24</SupportedOSPlatformVersion>
+    <OutputType>Exe</OutputType>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <ApplicationId>com.spike.relatesinglefile</ApplicationId>
+    <ApplicationVersion>1</ApplicationVersion>
+    <ApplicationDisplayVersion>1.0</ApplicationDisplayVersion>
+    <ManagePackageVersionsCentrally>false</ManagePackageVersionsCentrally>
+    <!-- Put the .NET assemblies in the APK so it runs after a plain adb install (no Fast Deployment). -->
+    <EmbedAssembliesIntoApk>true</EmbedAssembliesIntoApk>
+    <RuntimeIdentifiers>android-arm64;android-x64</RuntimeIdentifiers>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Relate.Net" Version="1.5.0" />
+    <Compile Include="../Shared/*.cs" />
+    <AndroidNativeLibrary Include="../../../PocketGraph/native/android/arm64-v8a/librelate_ffi.so" Abi="arm64-v8a" />
+    <AndroidNativeLibrary Include="../../../PocketGraph/native/android/x86_64/librelate_ffi.so" Abi="x86_64" />
+  </ItemGroup>
+  <Target Name="RemoveGlibcRelateNative" AfterTargets="ResolvePackageAssets">
+    <ItemGroup>
+      <RuntimeTargetsCopyLocalItems Remove="@(RuntimeTargetsCopyLocalItems)" Condition="'%(Filename)%(Extension)' == 'librelate_ffi.so'" />
+      <NativeCopyLocalItems Remove="@(NativeCopyLocalItems)" Condition="'%(Filename)%(Extension)' == 'librelate_ffi.so'" />
+    </ItemGroup>
+  </Target>
+</Project>

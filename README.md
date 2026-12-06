@@ -26,6 +26,8 @@ on the device.
 - **Hackathon submission:** [PocketGraph/SUBMISSION.md](PocketGraph/SUBMISSION.md).
 - **relate for Android:** the NuGet package has no Android library, so this repo includes one built with the
   Android NDK; see [PocketGraph/native/android/](PocketGraph/native/android/README.md).
+- **Single-file stores:** a spike shows relate's one-file `*.cl` store working on Android and Windows, with files
+  that move between them; see [docs/spike-single-file-store.md](docs/spike-single-file-store.md).
 
 ## Screenshots
 
