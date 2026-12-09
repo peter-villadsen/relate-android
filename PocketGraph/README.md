@@ -19,9 +19,11 @@ phone and in Neo4j: one tap exports the whole graph as a Cypher script.
 
 ## For judges: run it in two minutes
 
+No keys, account, sign-in or network needed: download, run, and everything stays on the device.
+
 | You have | Do this |
 |---|---|
-| **Windows 10/11 x64** | Download `PocketGraph-windows-x64.zip` from the [latest release](https://github.com/peter-villadsen/relate-android/releases/latest), unzip it and run `PocketGraph.exe`. Self-contained: no .NET or other installs. It opens as a phone-sized window that behaves like the Android app; maximise it, or start it with `--desktop`, for the desktop layout. |
+| **Windows 10/11 x64** | Download `PocketGraph-windows-x64.zip` from the [latest release](https://github.com/peter-villadsen/relate-android/releases/latest), unzip it and run `PocketGraph.exe`. Self-contained: no .NET or other installs. The app isn't code-signed, so if Windows says it "protected your PC", choose **More info → Run anyway**. It opens as a phone-sized window that behaves like the Android app; maximise it, or start it with `--desktop`, for the desktop layout. |
 | **An Android phone** (arm64, Android 5+) | Install `PocketGraph-android.apk` from the [latest release](https://github.com/peter-villadsen/relate-android/releases/latest) (allow "install unknown apps"). |
 | **An Android emulator** (x86_64, or arm64 on Apple Silicon) | Drag `PocketGraph-android.apk` onto the running emulator. |
 

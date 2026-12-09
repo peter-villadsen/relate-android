@@ -101,7 +101,7 @@ Everything stays on the device. No server, no account, no network needed.
 
 | Run on | Do this |
 |---|---|
-| Windows 10/11 x64 | Download `PocketGraph-windows-x64.zip` from the [latest release](https://github.com/peter-villadsen/relate-android/releases/latest), unzip it, run `PocketGraph.exe`. It opens as a phone-sized window. |
+| Windows 10/11 x64 | Download `PocketGraph-windows-x64.zip` from the [latest release](https://github.com/peter-villadsen/relate-android/releases/latest), unzip it, run `PocketGraph.exe`. The app isn't code-signed, so if Windows says it "protected your PC", choose **More info → Run anyway**. It opens as a phone-sized window. |
 | An Android phone or tablet | Install `PocketGraph-android.apk` from the [latest release](https://github.com/peter-villadsen/relate-android/releases/latest). |
 | An Android emulator | Drag the APK onto it (x86_64 and arm64 builds are included). |
 

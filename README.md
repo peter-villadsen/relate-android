@@ -21,7 +21,7 @@ dependencies. It all runs on [relate](https://github.com/relatedb/relate), an em
 on the device.
 
 - **Watch it:** the [1:44 demo video on YouTube](https://youtu.be/mZAA_Yoc7QU).
-- **Try it:** the APK and a self-contained Windows build are attached to the [latest release](https://github.com/peter-villadsen/relate-android/releases/latest).
+- **Try it:** the APK and a self-contained Windows build are attached to the [latest release](https://github.com/peter-villadsen/relate-android/releases/latest). No keys or account needed; [run it in two minutes](PocketGraph/README.md#for-judges-run-it-in-two-minutes).
 - **The app:** [PocketGraph/README.md](PocketGraph/README.md) (features, graph model, Cypher, code map, build steps).
 - **Hackathon submission:** [PocketGraph/SUBMISSION.md](PocketGraph/SUBMISSION.md).
 - **relate for Android:** the NuGet package has no Android library, so this repo includes one built with the
